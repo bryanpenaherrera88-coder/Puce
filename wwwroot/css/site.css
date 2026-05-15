@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('/img/colegio.jpg') center/cover no-repeat;
+}
+
+/* COLORES */
+.bg-black {
+    background-color: #000;
+}
+
+.text-warning {
+    color: gold !important;
+}
+
+.btn-warning {
+    background-color: gold;
+    border: none;
+    color: black;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+/* ================= ALINEACIÓN IZQ / DER ================= */
+
+/* Las pares se alinean a la derecha */
+.cupo-item:nth-child(even) {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+    /* Ajuste del contenido */
+    .cupo-item:nth-child(even) .cupo-content {
+        margin-left: auto;
+    }
+
+    /* Opcional: mover un poco más hacia el borde */
+    .cupo-item:nth-child(even) .cupo-content {
+        transform: translateX(20px);
+    }
+
+.cupo-item:nth-child(odd) .cupo-content {
+    transform: translateX(-20px);
+}
+
+/* En móvil todo centrado */
+@@media(max-width:768px) {
+    .cupo-item {
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .cupo-content {
+        margin: 0 auto !important;
+        transform: none !important;
+    }
+}

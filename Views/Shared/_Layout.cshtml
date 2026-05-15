@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Monserrat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(90deg, #050b1f, #071a3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            animation: fadeOut 1s ease forwards;
+            animation-delay: 2.5s; /* tiempo visible */
+        }
+
+            #splash img {
+                width: clamp(220px, 25vw, 420px);
+                height: auto;
+                animation: zoomIn 1.2s ease;
+            }
+
+        /* entrada logo */
+        @@keyframes zoomIn {
+            from
+
+        {
+            transform: scale(0.6);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        }
+
+        /* salida splash */
+        @@keyframes fadeOut {
+            to
+
+        {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        }
+
+        /* ================= NAVBAR UNIFICADO ================= */
+        .navbar {
+            background: linear-gradient( 90deg, #050b1f 0%, #071a3a 50%, #050b1f 100% );
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(77,163,255,0.25);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+
+        .navbar-brand img {
+            filter: drop-shadow(0 0 8px rgba(77,163,255,0.7));
+            animation: pulse 2.5s infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100%
+
+        {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.08);
+        }
+
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+            .nav-link:hover {
+                color: #4da3ff !important;
+                transform: translateY(-2px);
+            }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -6px;
+                width: 0%;
+                height: 2px;
+                background: #4da3ff;
+                transition: 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+        .dropdown-menu {
+            background: rgba(10, 20, 50, 0.95);
+            border: 1px solid rgba(77,163,255,0.2);
+        }
+
+        .dropdown-item {
+            color: #ddd;
+        }
+
+            .dropdown-item:hover {
+                background: rgba(77,163,255,0.15);
+                color: #4da3ff;
+            }
+
+        /* BOTÓN WHATSAPP */
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .btn-whatsapp:hover {
+                transform: scale(1.05);
+                background: #1ebe5d;
+            }
+
+        main {
+            color: white;
+        }
+
+        footer {
+            background: linear-gradient( 90deg, #050b1f 0%, #071a3a 50%, #050b1f 100% );
+            color: rgba(255,255,255,0.7);
+            border-top: 1px solid rgba(77,163,255,0.2);
+        }
+        body {
+            background-color: #ffffff !important;
+        }
+
+    </style>
+</head>
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <img src="~/images/LOGOMONJA.png" alt="Logo Colegio" />
+</div>
+<body>
+
+    <!-- ================= NAVBAR ÚNICO ================= -->
+    <nav class="navbar navbar-expand-lg sticky-top py-2">
+        <div class="container-fluid px-3 d-flex align-items-center justify-content-between">
+
+            <!-- LOGO -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+                <img src="~/images/LOGOMONJA.png" width="42" height="42" />
+                <strong class="text-white">Monserrat</strong>
+            </a>
+
+            <!-- INFO CENTRO (solo desktop) -->
+            <div class="d-none d-lg-flex flex-column text-center text-white-50 small">
+                <span><i class="bi bi-geo-alt-fill text-danger"></i> Juan Hernando Dávila N10-766</span>
+                <span><i class="bi bi-telephone-fill text-danger"></i> 0995343975</span>
+            </div>
+
+            <!-- DERECHA -->
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- WHATSAPP -->
+                <a href="#" class="btn-whatsapp d-none d-lg-inline-flex">
+                    Cupos <i class="bi bi-whatsapp ms-1"></i>
+                </a>
+
+                <!-- TOGGLER -->
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MENÚ -->
+        <div class="collapse navbar-collapse px-3 py-2" id="menu">
+            <ul class="navbar-nav ms-auto gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white px-3 py-2 d-flex align-items-center"
+                       href="#"
+                       style="min-width: 240px; white-space: normal; line-height: 1.2; text-align: left;">
+                        UEBM Colegio Valle de los Chillos
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class=nav-link dropdown-toggle text-white d-flex align-items-center gap-1" data-bs-toggle="dropdown">Quiénes somos</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Nuestra Historia</a></li>
+                        <li><a class="dropdown-item" href="#">Misión y Visión</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown">Educación</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Inicial</a></li>
+                        <li><a class="dropdown-item" href="#">Básica</a></li>
+                        <li><a class="dropdown-item" href="#">Bachillerato</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#">Noticias</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#">Contacto</a>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="pt-5 pb-3 mt-5">
+
+        <div class="container">
+            <div class="row">
+
+                <!-- QUIÉNES SOMOS -->
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white fw-bold mb-3">¿Quiénes Somos?</h5>
+                    <p style="color: rgba(255,255,255,0.75); text-align: justify;">
+                        La Unidad Educativa Borja Montserrat fue fundada el 8 de junio del 2003.
+                        Sus fundadores fueron la Sra. Patricia Vinueza y el Padre Magíster Jaime Tutasi Paz y Miño.
+                        La institución tiene la misión de brindar un servicio educativo de calidad a la comunidad estudiantil,
+                        desde Inicial II hasta Tercer Curso de Bachillerato.
+                    </p>
+                </div>
+
+                <!-- CONTACTO / REDES -->
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-white fw-bold mb-3">Síguenos</h5>
+
+                    <a href="https://facebook.com" target="_blank"
+                       class="d-block text-decoration-none mb-2"
+                       style="color: rgba(255,255,255,0.75);">
+                        <i class="bi bi-facebook me-2"></i> Facebook
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank"
+                       class="d-block text-decoration-none"
+                       style="color: rgba(255,255,255,0.75);">
+                        <i class="bi bi-instagram me-2"></i> Instagram
+                    </a>
+                </div>
+
+                <!-- INFO -->
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-white fw-bold mb-3">Contacto</h5>
+
+                    <p style="color: rgba(255,255,255,0.75); margin-bottom: 5px;">
+                        <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                        Juan Hernando Dávila N10-766
+                    </p>
+
+                    <p style="color: rgba(255,255,255,0.75);">
+                        <i class="bi bi-telephone-fill text-danger me-2"></i>
+                        0995343975
+                    </p>
+                </div>
+
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.15);">
+
+            <div class="text-center small" style="color: rgba(255,255,255,0.6);">
+                © 2026 Monserrat | Sistema Educativo - Todos los derechos reservados
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
